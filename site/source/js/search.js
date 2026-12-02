@@ -30,7 +30,7 @@
     load().then(function (posts) {
       var hits = [];
       posts.forEach(function (p) {
-        var title = p.title.toLowerCase(), body = p.content.toLowerCase(), meta = (p.tags.concat(p.categories)).join(' ').toLowerCase();
+        var title = p.title.toLowerCase(), body = p.locked ? '' : p.content.toLowerCase(), meta = p.locked ? '' : (p.tags.concat(p.categories)).join(' ').toLowerCase();
         var score = 0, ok = words.every(function (w) {
           var s = (title.indexOf(w) > -1 ? 10 : 0) + (meta.indexOf(w) > -1 ? 5 : 0) + (body.indexOf(w) > -1 ? 1 : 0);
           score += s; return s > 0;
@@ -40,7 +40,9 @@
       hits.sort(function (a, b) { return b.score - a.score; });
       if (!hits.length) { list.innerHTML = '<li class="search-empty">没有找到相关文章</li>'; return; }
       list.innerHTML = hits.slice(0, 30).map(function (h) {
-        var p = h.p, body = p.content, i = body.toLowerCase().indexOf(words[0]);
+        var p = h.p, body = p.content;
+        if (p.locked) return '<li class="search-locked"><a href="' + esc(p.url) + '"><span class="search-title">🔒 ' + mark(p.title, words) + '</span><span class="search-date">' + esc(p.date) + '</span><span class="search-snippet">需要密码才能阅读</span></a></li>';
+        var i = body.toLowerCase().indexOf(words[0]);
         var start = Math.max(0, i - 30), snippet = i > -1 ? (start ? '…' : '') + body.slice(start, start + 110) + '…' : body.slice(0, 100) + '…';
         return '<li><a href="' + esc(p.url) + '"><span class="search-title">' + mark(p.title, words) + '</span><span class="search-date">' + esc(p.date) + '</span><span class="search-snippet">' + mark(snippet, words) + '</span></a></li>';
       }).join('');

@@ -14,5 +14,10 @@ hexo.extend.generator.register('search-index', function (locals) {
     tags: p.tags ? p.tags.map(t => t.name) : [],
     content: strip(p.content).slice(0, 4000)
   }));
-  return { path: 'search.json', data: JSON.stringify(posts) };
+  // 加锁文章只放标题和链接，绝不放正文
+  const taken = new Set(posts.map(p => p.url));
+  const locked = (typeof hexo.locked_posts === 'function' ? hexo.locked_posts() : [])
+    .filter(item => !taken.has(item.url))
+    .map(item => ({ title: item.title, url: item.url, date: item.date, categories: [], tags: [], content: '', locked: true }));
+  return { path: 'search.json', data: JSON.stringify(posts.concat(locked)) };
 });

@@ -31,6 +31,19 @@ export function collectPublished(list, search, previous = { posts: [] }) {
   });
 }
 
+// 加锁文章（隐藏或带密码）只保留标题、链接、id、日期，绝不保存正文、摘要或密码
+export function collectLocked(list) {
+  if (!Array.isArray(list.locked)) return [];
+  const seen = new Set();
+  return list.locked.filter(item => item && item.locked === true).map(item => {
+    if (!/^[a-zA-Z0-9-]+$/.test(String(item.id))) throw new Error('Invalid locked ID');
+    const url = '/' + decodeURI(String(item.url || '')).split('/').filter(Boolean).join('/') + '/';
+    if (url === '//' || /[<>"'\\?#]|\.\./.test(url) || seen.has(url)) throw new Error('Invalid or duplicate locked path');
+    seen.add(url);
+    return { id: String(item.id), title: String(item.title || ''), url, date: String(item.date || '').slice(0, 10) };
+  });
+}
+
 async function json(path) {
   const response = await fetch(SOURCE + path, { signal: AbortSignal.timeout(30000), headers: { accept: 'application/json' } });
   if (!response.ok) throw new Error('Source HTTP ' + response.status + ': ' + path);
@@ -41,12 +54,13 @@ async function syncSource() {
   const previous = JSON.parse(await readFile(snapshotFile, 'utf8'));
   const [list, search] = await Promise.all([json('/__jia/cloud-posts.json'), json('/flatpaper-search.json')]);
   const posts = collectPublished(list, search, previous);
-  if (previous.source === SOURCE && JSON.stringify(previous.posts) === JSON.stringify(posts)) {
+  const locked = collectLocked(list);
+  if (previous.source === SOURCE && JSON.stringify(previous.posts) === JSON.stringify(posts) && JSON.stringify(previous.locked || []) === JSON.stringify(locked)) {
     console.log('Source unchanged: ' + posts.length + ' published posts.');
     return;
   }
-  const snapshot = { source: SOURCE, imported_at: new Date().toISOString(), count: posts.length, posts };
+  const snapshot = { source: SOURCE, imported_at: new Date().toISOString(), count: posts.length, posts, locked };
   await writeFile(snapshotFile, JSON.stringify(snapshot, null, 2) + '\n');
-  console.log('Synced ' + posts.length + ' published posts from ' + SOURCE);
+  console.log('Synced ' + posts.length + ' published posts and ' + locked.length + ' locked titles from ' + SOURCE);
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await syncSource();
