@@ -1,7 +1,7 @@
 // 为带密码的文章生成只有标题和密码框的页面；正文只在服务器校验密码后由浏览器拉取
 const fs = require('fs');
 const path = require('path');
-const API = 'https://jia-blog-api.opentex.workers.dev';
+const API = 'https://blog.jia.nz';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 function lockedList() {
   try {
