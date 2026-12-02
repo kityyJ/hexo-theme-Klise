@@ -37,12 +37,15 @@
         });
         if (ok) hits.push({ p: p, score: score });
       });
+      // 搜索词和某篇标题完全一样时，只显示这一篇
+      var exact = hits.filter(function (h) { return h.p.title.trim().toLowerCase() === q.toLowerCase(); });
+      if (exact.length) hits = exact;
       hits.sort(function (a, b) { return b.score - a.score; });
       if (!hits.length) { list.innerHTML = '<li class="search-empty">没有找到相关文章</li>'; return; }
       list.innerHTML = hits.slice(0, 30).map(function (h) {
         var p = h.p, body = p.content;
         if (p.locked) {
-          var inner = '<span class="search-title">' + (p.password ? '🔒 ' : '') + mark(p.title, words) + '</span><span class="search-date">' + esc(p.date) + '</span><span class="search-snippet">' + (p.password ? '需要密码，暂不能在线阅读' : '隐藏文章') + '</span>';
+          var inner = '<span class="search-title">' + (p.password ? '🔒 ' : '') + mark(p.title, words) + '</span><span class="search-date">' + esc(p.date) + '</span><span class="search-snippet">' + (p.password ? '需要密码才能阅读' : '隐藏文章') + '</span>';
           return '<li class="search-locked">' + (p.url ? '<a href="' + esc(p.url) + '">' + inner + '</a>' : '<div class="search-nolink">' + inner + '</div>') + '</li>';
         }
         var i = body.toLowerCase().indexOf(words[0]);

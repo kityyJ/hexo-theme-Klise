@@ -14,10 +14,10 @@ hexo.extend.generator.register('search-index', function (locals) {
     tags: p.tags ? p.tags.map(t => t.name) : [],
     content: strip(p.content).slice(0, 4000)
   }));
-  // 隐藏和带密码的文章只放标题和链接，绝不放正文；没设密码的链到原站，设了密码的不给链接
+  // 隐藏和带密码的文章只放标题和链接，绝不放正文；没设密码的链到原站，设了密码的链到本站密码页
   const SOURCE = 'https://blog.yigeyao.com';
   let lockedSrc = [];
   try { lockedSrc = JSON.parse(require('fs').readFileSync(require('path').join(hexo.base_dir, 'import/published-posts.json'), 'utf8')).locked || []; } catch (e) {}
-  const locked = lockedSrc.map(item => ({ title: item.title, url: item.password ? '' : SOURCE + encodeURI(item.url), date: item.date, categories: [], tags: [], content: '', locked: true, password: !!item.password }));
+  const locked = lockedSrc.map(item => ({ title: item.title, url: item.password ? encodeURI(item.url) : SOURCE + encodeURI(item.url), date: item.date, categories: [], tags: [], content: '', locked: true, password: !!item.password }));
   return { path: 'search.json', data: JSON.stringify(posts.concat(locked)) };
 });
