@@ -41,7 +41,10 @@
       if (!hits.length) { list.innerHTML = '<li class="search-empty">没有找到相关文章</li>'; return; }
       list.innerHTML = hits.slice(0, 30).map(function (h) {
         var p = h.p, body = p.content;
-        if (p.locked) return '<li class="search-locked"><a href="' + esc(p.url) + '"><span class="search-title">🔒 ' + mark(p.title, words) + '</span><span class="search-date">' + esc(p.date) + '</span><span class="search-snippet">需要密码才能阅读</span></a></li>';
+        if (p.locked) {
+          var inner = '<span class="search-title">' + (p.password ? '🔒 ' : '') + mark(p.title, words) + '</span><span class="search-date">' + esc(p.date) + '</span><span class="search-snippet">' + (p.password ? '需要密码，暂不能在线阅读' : '隐藏文章') + '</span>';
+          return '<li class="search-locked">' + (p.url ? '<a href="' + esc(p.url) + '">' + inner + '</a>' : '<div class="search-nolink">' + inner + '</div>') + '</li>';
+        }
         var i = body.toLowerCase().indexOf(words[0]);
         var start = Math.max(0, i - 30), snippet = i > -1 ? (start ? '…' : '') + body.slice(start, start + 110) + '…' : body.slice(0, 100) + '…';
         return '<li><a href="' + esc(p.url) + '"><span class="search-title">' + mark(p.title, words) + '</span><span class="search-date">' + esc(p.date) + '</span><span class="search-snippet">' + mark(snippet, words) + '</span></a></li>';
