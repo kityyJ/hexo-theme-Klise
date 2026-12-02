@@ -31,7 +31,7 @@ export function collectPublished(list, search, previous = { posts: [] }) {
   });
 }
 
-// 加锁文章（隐藏或带密码）只保留标题、链接、id、日期，绝不保存正文、摘要或密码
+// 加锁文章（隐藏或带密码）只保留标题、链接、id、日期和是否设密码的标记，绝不保存正文、摘要或密码
 export function collectLocked(list) {
   if (!Array.isArray(list.locked)) return [];
   const seen = new Set();
@@ -40,7 +40,7 @@ export function collectLocked(list) {
     const url = '/' + decodeURI(String(item.url || '')).split('/').filter(Boolean).join('/') + '/';
     if (url === '//' || /[<>"'\\?#]|\.\./.test(url) || seen.has(url)) throw new Error('Invalid or duplicate locked path');
     seen.add(url);
-    return { id: String(item.id), title: String(item.title || ''), url, date: String(item.date || '').slice(0, 10) };
+    return { id: String(item.id), title: String(item.title || ''), url, date: String(item.date || '').slice(0, 10), password: item.password === true };
   });
 }
 

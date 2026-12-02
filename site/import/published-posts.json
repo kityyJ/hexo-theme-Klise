@@ -1,6 +1,6 @@
 {
   "source": "https://blog.yigeyao.com",
-  "imported_at": "2026-12-02T06:57:43.084Z",
+  "imported_at": "2026-12-02T07:00:48.793Z",
   "count": 41,
   "posts": [
     {
@@ -953,43 +953,50 @@
       "id": "80",
       "title": "99",
       "url": "/v1/李jia/",
-      "date": "2026-12-01"
+      "date": "2026-12-01",
+      "password": true
     },
     {
       "id": "48",
       "title": "菲律宾 Maya银行：大陆身份可申请｜免费菲律宾Visa 卡｜钱包、储蓄｜打通菲律宾数字游民身份｜ 银行账单可当海外地址证明",
       "url": "/guide/tutorial-3/",
-      "date": "2026-09-17"
+      "date": "2026-09-17",
+      "password": false
     },
     {
       "id": "43",
       "title": "cs",
       "url": "/site/placeholder/",
-      "date": "2026-09-13"
+      "date": "2026-09-13",
+      "password": false
     },
     {
       "id": "42",
       "title": "pz",
       "url": "/life/photos/",
-      "date": "2026-09-13"
+      "date": "2026-09-13",
+      "password": false
     },
     {
       "id": "9",
       "title": "免责声明",
       "url": "/site/disclaimer/",
-      "date": "2021-10-06"
+      "date": "2021-10-06",
+      "password": false
     },
     {
       "id": "10",
       "title": "关于我们",
       "url": "/site/about/",
-      "date": "2021-09-06"
+      "date": "2021-09-06",
+      "password": false
     },
     {
       "id": "8",
       "title": "隐私政策",
       "url": "/site/privacy/",
-      "date": "2018-10-10"
+      "date": "2018-10-10",
+      "password": false
     }
   ]
 }
