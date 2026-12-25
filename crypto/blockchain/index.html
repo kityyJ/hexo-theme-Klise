@@ -1,0 +1,360 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>以太坊交易签名不等于结果安全：EIP-7906 交易断言研究解读 | 𝙅𝙄𝘼 𝘽𝙇𝙊𝙂</title>
+
+  <link rel="icon" href="https://img.c6c.top/logo1.1/logo-smooth.svg" type="image/svg+xml" sizes="any">
+
+
+    <meta name="author" content="JIA">
+
+
+
+    <meta name="Description" content="JIA 的博客">
+
+
+
+  <link rel="alternate" href="/atom.xml " title="𝙅𝙄𝘼 𝘽𝙇𝙊𝙂" type="application/atom+xml">
+
+
+  
+    <link rel="stylesheet" href="/css/main.css">
+  
+    <link rel="stylesheet" href="/css/components.css">
+  
+    <link rel="stylesheet" href="/css/brand-motion.css?v=4">
+  
+    <link rel="stylesheet" href="/css/mobile-reading.css">
+  
+    <link rel="stylesheet" href="/css/search.css">
+  
+
+<meta name="generator" content="Hexo 8.1.2"></head>
+  <body data-theme="light" class="notransition">
+    <script>
+      const body = document.body;
+      const data = body.getAttribute("data-theme");
+      const initTheme = (state) => {
+        if (state === "dark") {
+          body.setAttribute("data-theme", "dark");
+        } else if (state === "light") {
+          body.removeAttribute("data-theme");
+        } else {
+          localStorage.setItem("theme", data);
+        }
+      };
+   
+      initTheme(localStorage.getItem("theme"));
+      
+      setTimeout(() => body.classList.remove("notransition"), 75);
+    </script>
+  <div class="navbar" role="navigation">
+    <nav class="menu">
+      <input type="checkbox" id="menu-trigger" class="menu-trigger" />
+      <label for="menu-trigger">
+        <span class="menu-icon">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 512 512"
+          >
+            <path
+              d="M64,384H448V341.33H64Zm0-106.67H448V234.67H64ZM64,128v42.67H448V128Z"
+            />
+          </svg>
+        </span>
+      </label>
+      <a id="mode">
+        <svg
+          class="mode-sunny"
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 512 512"
+        >
+          <title>LIGHT</title>
+          <line
+            x1="256"
+            y1="48"
+            x2="256"
+            y2="96"
+            style="stroke-linecap:round;stroke-miterlimit:10;stroke-width:32px"
+          />
+          <line
+            x1="256"
+            y1="416"
+            x2="256"
+            y2="464"
+            style="stroke-linecap:round;stroke-miterlimit:10;stroke-width:32px"
+          />
+          <line
+            x1="403.08"
+            y1="108.92"
+            x2="369.14"
+            y2="142.86"
+            style="stroke-linecap:round;stroke-miterlimit:10;stroke-width:32px"
+          />
+          <line
+            x1="142.86"
+            y1="369.14"
+            x2="108.92"
+            y2="403.08"
+            style="stroke-linecap:round;stroke-miterlimit:10;stroke-width:32px"
+          />
+          <line
+            x1="464"
+            y1="256"
+            x2="416"
+            y2="256"
+            style="stroke-linecap:round;stroke-miterlimit:10;stroke-width:32px"
+          />
+          <line
+            x1="96"
+            y1="256"
+            x2="48"
+            y2="256"
+            style="stroke-linecap:round;stroke-miterlimit:10;stroke-width:32px"
+          />
+          <line
+            x1="403.08"
+            y1="403.08"
+            x2="369.14"
+            y2="369.14"
+            style="stroke-linecap:round;stroke-miterlimit:10;stroke-width:32px"
+          />
+          <line
+            x1="142.86"
+            y1="142.86"
+            x2="108.92"
+            y2="108.92"
+            style="stroke-linecap:round;stroke-miterlimit:10;stroke-width:32px"
+          />
+          <circle
+            cx="256"
+            cy="256"
+            r="80"
+            style="stroke-linecap:round;stroke-miterlimit:10;stroke-width:32px"
+          />
+        </svg>
+        <svg
+          class="mode-moon"
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 512 512"
+        >
+          <title>DARK</title>
+          <line
+            x1="256"
+            y1="48"
+            x2="256"
+            y2="96"
+            style="stroke-linecap:round;stroke-miterlimit:10;stroke-width:32px"
+          />
+          <line
+            x1="256"
+            y1="416"
+            x2="256"
+            y2="464"
+            style="stroke-linecap:round;stroke-miterlimit:10;stroke-width:32px"
+          />
+          <line
+            x1="403.08"
+            y1="108.92"
+            x2="369.14"
+            y2="142.86"
+            style="stroke-linecap:round;stroke-miterlimit:10;stroke-width:32px"
+          />
+          <line
+            x1="142.86"
+            y1="369.14"
+            x2="108.92"
+            y2="403.08"
+            style="stroke-linecap:round;stroke-miterlimit:10;stroke-width:32px"
+          />
+          <line
+            x1="464"
+            y1="256"
+            x2="416"
+            y2="256"
+            style="stroke-linecap:round;stroke-miterlimit:10;stroke-width:32px"
+          />
+          <line
+            x1="96"
+            y1="256"
+            x2="48"
+            y2="256"
+            style="stroke-linecap:round;stroke-miterlimit:10;stroke-width:32px"
+          />
+          <line
+            x1="403.08"
+            y1="403.08"
+            x2="369.14"
+            y2="369.14"
+            style="stroke-linecap:round;stroke-miterlimit:10;stroke-width:32px"
+          />
+          <line
+            x1="142.86"
+            y1="142.86"
+            x2="108.92"
+            y2="108.92"
+            style="stroke-linecap:round;stroke-miterlimit:10;stroke-width:32px"
+          />
+          <circle
+            cx="256"
+            cy="256"
+            r="80"
+            style="stroke-linecap:round;stroke-miterlimit:10;stroke-width:32px"
+          />
+        </svg>
+      </a>
+      <a id="search-toggle" href="javascript:void(0)" aria-label="搜索" title="搜索">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+      </a>
+      <div class="trigger">
+        <div class="trigger-container">
+          
+            
+            
+            
+            
+            
+            
+            <a class="menu-link " href="/"> 首页</a>
+          
+        </div>
+      </div>
+    </nav>
+  </div>
+  
+<div class="wrapper post">
+  <main class="page-content" aria-label="Content">
+      <header class="header">
+        
+          <div class="tags">
+            <a href="/tags/%E4%BB%A5%E5%A4%AA%E5%9D%8A/" class="tag"># 以太坊</a><a href="/tags/EIP-7906/" class="tag"># EIP-7906</a><a href="/tags/%E6%99%BA%E8%83%BD%E5%90%88%E7%BA%A6/" class="tag"># 智能合约</a><a href="/tags/%E4%BA%A4%E6%98%93%E5%AE%89%E5%85%A8/" class="tag"># 交易安全</a><a href="/tags/%E6%8A%80%E6%9C%AF%E8%A7%A3%E8%AF%BB/" class="tag"># 技术解读</a>
+          </div>
+        
+        <h1 class="header-title" itemprop="headline">以太坊交易签名不等于结果安全：EIP-7906 交易断言研究解读</h1>
+          <div class="post-meta">
+            <time datetime="2026-10-15T12:02:00.000Z">2026-10-15</time>
+            <a class="post-category" href="/categories/%E5%8A%A0%E5%AF%86%E8%B4%A7%E5%B8%81/">加密货币</a>
+            <span itemprop="author">
+              <span itemprop="name">JIA</span>
+            </span>
+          </div>
+        </header>
+
+          <div class="page-content article-body"><blockquote>
+<p><strong>资料解读｜来源日期：2026-10-05。</strong> 以太坊基金会发布了关于原生交易断言（native transaction assertions）的研究文章。这里讨论的是<strong>提案与研究方向，不是以太坊主网已经上线的保护功能</strong>。下文依据官方文章梳理，未进行链上实测。</p>
+</blockquote>
+<h2 id="签了名，为什么结果仍可能不符合预期？"><a href="#签了名，为什么结果仍可能不符合预期？" class="headerlink" title="签了名，为什么结果仍可能不符合预期？"></a>签了名，为什么结果仍可能不符合预期？</h2><p>签名证明用户授权了一份交易请求，却不保证链上执行结果符合用户原先的经济目标。签名前后，合约实现、流动性、价格及链上状态可能改变；即使前端正确显示目标合约，也不能因此断言最终资产流向安全。</p>
+<p>要把风险分清楚：一类是<strong>请求与意图不一致</strong>，例如被篡改的前端诱导签下错误授权；另一类是<strong>请求本身确实由本人签署，但执行后的净结果不可接受</strong>，例如交换得到的代币远少于预期。</p>
+<aside class="note note"><strong>info</strong><p>本文的“交易断言”是协议研究概念。现在打开钱包，不代表已经可以启用 EIP-7906 的保护。对“已支持”“零风险”的宣传应特别核验。</p>
+</aside>
+
+
+
+<h2 id="当前防护措施能做什么？"><a href="#当前防护措施能做什么？" class="headerlink" title="当前防护措施能做什么？"></a>当前防护措施能做什么？</h2><table>
+<thead>
+<tr>
+<th>防护方式</th>
+<th>能发现什么</th>
+<th>局限</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>清晰签名（Clear Signing）</td>
+<td>帮助读懂将要执行的调用及参数</td>
+<td>依赖正确解码，无法直接保证最终状态</td>
+</tr>
+<tr>
+<td>交易模拟</td>
+<td>在特定链上状态下预测执行效果</td>
+<td>打包前状态可能改变；必须确保签名内容与模拟内容一致</td>
+</tr>
+<tr>
+<td>最低收到量、额度上限等合约检查</td>
+<td>对预设的关键变量设置硬限制</td>
+<td>需要合约或钱包提前明确检查什么</td>
+</tr>
+<tr>
+<td>钱包&#x2F;账户策略</td>
+<td>对许可合约、操作权限等施加限制</td>
+<td>不能自动看见所有未知的状态变化</td>
+</tr>
+</tbody></table>
+<h2 id="EIP-7906-想补的缺口"><a href="#EIP-7906-想补的缺口" class="headerlink" title="EIP-7906 想补的缺口"></a>EIP-7906 想补的缺口</h2><p>以太坊基金会在 10 月 5 日的研究文章中介绍了一种方向：给交易附上与操作一起签名的<strong>结果约束</strong>。执行完成后，系统检查净状态变化是否符合规则；不符合则撤销交易动作。</p>
+<p>例如，用户想兑换资产，规则可以表达为“最终至少收到 X 数量的目标资产”；某自动化代理只被授权有限额的支出，规则可以表达为“本次执行后支出不能超过 Y”。这是为了理解机制的<strong>概念示例</strong>，不是现有钱包可直接粘贴使用的代码。</p>
+<p>提案所讨论的 EIP-7906 建立在 EIP-8141 的 frame transaction 设计之上，通过只读的 <code>POST_TX</code> 阶段进行检查。文中提出的 <code>TXTRACE</code>、<code>TXDIFF</code>、<code>EVENTDATACOPY</code> 分别用于遍历净变化、查询指定状态前后值、读取事件数据。规则失败时动作回退，但失败交易仍会消耗 Gas；不能理解成零成本保险。</p>
+<p>同时，<strong>断言来源必须独立可信</strong>：若被劫持的前端既构造恶意交易又随手生成宽松断言，所谓保护会形同虚设。协议不能单靠“存在断言”四个字确保安全。</p>
+<h2 id="目前是什么阶段？"><a href="#目前是什么阶段？" class="headerlink" title="目前是什么阶段？"></a>目前是什么阶段？</h2><p>官方文章明确表示 EIP-7906 当时只是“Considered for Inclusion（考虑纳入）”，未确认会进入相应网络升级。这里不是官方上线公告，也不推断正式激活日期。跨链交易也不等于能靠单笔交易断言得到端到端保证。</p>
+<h2 id="现在能执行的五项安全检查"><a href="#现在能执行的五项安全检查" class="headerlink" title="现在能执行的五项安全检查"></a>现在能执行的五项安全检查</h2><ol>
+<li><strong>核对目标</strong>：从官方渠道进入应用，确认地址、网络、目标合约与授权对象，避免用搜索广告或私信中的陌生链接。</li>
+<li><strong>核对资产与额度</strong>：重点检查批准的是具体数额还是无限额度；对不必要的长期授权保持谨慎。</li>
+<li><strong>设置可接受结果</strong>：兑换时确认最低收到量、滑点和网络手续费；界面出现严重价格冲击警告时不要机械确认。</li>
+<li><strong>二次验证</strong>：有条件时用独立的钱包界面、硬件设备或可信区块浏览器核对关键字段；不要把模拟结果视为保证。</li>
+<li><strong>事后核实</strong>：查看真实链上交易状态及余额变化；失败也可能支付 Gas，不要仅凭前端弹窗判断完成。</li>
+</ol>
+<p><strong>示例验证</strong>：计划兑换时先记下目标资产、预期收到量和自己能接受的下限；确认钱包交易请求与应用页面一致；链上确认后在区块浏览器检查实际收支。此流程可以减少误操作，但无法保证规避全部智能合约风险。</p>
+<p><strong>常见问题</strong>：EIP-7906 已经上线了吗？按 2026-10-05 官方研究文章，尚未确认纳入升级。断言能防全部诈骗吗？不能，恶意来源制定的“保护规则”同样可能有漏洞。失败是否完全免费？不是，文章说明失败交易仍消耗 Gas。</p>
+<p><strong>来源与版权</strong>：<a target="_blank" rel="noopener" href="https://blog.ethereum.org/2026/10/05/transaction-assertions">以太坊基金会官方研究文章（2026-10-05）</a>。封面使用 Wikimedia Commons <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Ethereum_logo.webp">Wikideas1 制作的 Ethereum logo.webp</a>，作者标注 CC0 1.0；仅作技术主题识别，不代表以太坊基金会对本文背书。</p>
+</div>
+          <nav class="post-nav">
+    
+    <a class="post-nav-item post-nav-prev" href="/tech/tesla/">
+      <div class="nav-arrow">&lt;&nbsp;NEWER</div>
+      <span class="post-title">特斯拉第二代 Roadster 正式亮相：SpaceX 推进器让跑车腾空，2028 年计划量产</span>
+    </a>
+    
+    
+    <a class="post-nav-item post-nav-next" href="/game/pubg/">
+      <div class="nav-arrow">OLDER&nbsp;&gt;</div>
+      <span class="post-title">PUBG「Rondo 破晓者」合作 PvE 玩法指南：发电机防守、制作与敌人应对</span>
+    </a>
+    
+  </nav>
+
+   </main>
+</div>
+
+  <footer class="footer">
+    <small class="footer_copyright">
+      <div id="bottom-inner">
+        © 2021 Site by JIA using
+        <a href="http://hexo.io">hexo blog framework</a>.
+        <br>
+        <p> Theme is <a href="https://github.com/dewjohn/hexo-theme-klise">Klise</a></p>
+      </div>
+    </small>
+  </footer>
+  
+  
+
+    
+      <script src="/js/main.js"></script>
+    
+      <script src="/js/mobile-reading.js"></script>
+    
+      <script src="/js/search.js"></script>
+    
+  
+  <script>
+    window.FPConfig = {
+      delay: 0,
+      ignoreKeywords: [],
+      maxRPS: 3,
+      hoverDelay: 50,
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/gh/gijo-varghese/flying-pages@2.1.2/flying-pages.min.js"></script>
+</body>
+</html>

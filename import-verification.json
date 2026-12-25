@@ -1,6 +1,6 @@
 {
   "source": "https://blog.yigeyao.com",
-  "count": 41,
+  "count": 45,
   "posts": [
     {
       "id": "c8916b3a-1069-4f2b-a940-057204911a9d",
@@ -41,6 +41,23 @@
       ],
       "title": "《彩虹六号：围攻》“怪医诅咒”回归：11月2日截止，玩法与免费奖励全整理",
       "body_sha256": "a0a9beff70f01e354fe9b4e473d059df541c6279120f4e0cd8a3075be1a3ef37"
+    },
+    {
+      "id": "e68b7c77-a093-45bd-a69d-aede9e34a4e2",
+      "path": "/game/td2-2/",
+      "date": "2026-10-20T16:37:00.000Z",
+      "updated": "2026-10-20T16:37:00.000Z",
+      "categories": [
+        "游戏"
+      ],
+      "tags": [
+        "全境封锁2",
+        "腾讯国服",
+        "停运公告",
+        "玩家权益"
+      ],
+      "title": "《全境封锁2》中国大陆国服宣布停运：12月14日关服，国际服不受此公告影响",
+      "body_sha256": "61ec202ee0668693fa4555c972c73e534227a9e37ca69c33cb8c70f393d26873"
     },
     {
       "id": "1aba07c4-7ef4-4ecb-9013-6a777c1ec84e",
@@ -140,6 +157,24 @@
       "body_sha256": "2f7899e740209fdcf94de7763015763434e1b875731b4f1f63f1598683f14fe3"
     },
     {
+      "id": "b73dea78-23a2-4130-8a9b-8b5e0988e0f8",
+      "path": "/crypto/blockchain/",
+      "date": "2026-10-15T12:02:00.000Z",
+      "updated": "2026-10-15T12:02:00.000Z",
+      "categories": [
+        "加密货币"
+      ],
+      "tags": [
+        "以太坊",
+        "EIP-7906",
+        "智能合约",
+        "交易安全",
+        "技术解读"
+      ],
+      "title": "以太坊交易签名不等于结果安全：EIP-7906 交易断言研究解读",
+      "body_sha256": "a86674eb83b1b0f4bf6b8fdcaaa4bef145723eb12894dcf76374ea39c2d7bc7d"
+    },
+    {
       "id": "85ba6b42-7128-4e59-828d-cc05a93e633d",
       "path": "/game/pubg/",
       "date": "2026-10-15T11:03:04.773Z",
@@ -212,7 +247,7 @@
       ],
       "tags": [
         "实用教程",
-        "steam"
+        "Steam"
       ],
       "title": "Linux 上 Steam 游戏打不开？用 Proton 版本与日志逐步定位",
       "body_sha256": "6c7ddb8c97041a08bd521b815b28f52f4eb5b284bc4a2c6da3a0bd288c4690f2"
@@ -317,7 +352,7 @@
       ],
       "tags": [
         "Google AI Studio",
-        "Android",
+        "android",
         "Jetpack Compose",
         "App教程"
       ],
@@ -368,7 +403,7 @@
       ],
       "tags": [
         "Steam",
-        "CS2",
+        "cs2",
         "游戏更新"
       ],
       "title": "CS2 10月更新速读：AUG 换弹快了半秒，拆弹器标记更清楚",
@@ -409,7 +444,21 @@
         "中央公园"
       ],
       "title": "《全境封锁2》TUY8S3.3 更新详解：11月跨平台时间表、新奇特手套、战队迁移与冲突战改版",
-      "body_sha256": "7daa23e86973beb623fb40d2a39d1b51085d07ff66fd1b4b4dda290ec22eb98c"
+      "body_sha256": "ef00c70f1a20fe13fb2343f27591a50fab781f3cc4fc55c0e7d0cb2b64f881e9"
+    },
+    {
+      "id": 48,
+      "path": "/guide/tutorial-3/",
+      "date": "2026-09-16T16:33:00.000Z",
+      "updated": "2026-09-16T16:33:00.000Z",
+      "categories": [
+        "干货教程"
+      ],
+      "tags": [
+        "菲律宾 Maya银行：大陆身份可申请｜免费菲律宾Visa 卡｜钱包、储蓄｜打通菲律宾数字游民身份｜"
+      ],
+      "title": "菲律宾 Maya银行：大陆身份可申请｜免费菲律宾Visa 卡｜钱包、储蓄｜打通菲律宾数字游民身份｜ 银行账单可当海外地址证明",
+      "body_sha256": "5caaec1ce2218cc7a7a56e6759df900fcf82a9fde4dac9b50026cf46f2b95ac5"
     },
     {
       "id": 45,
@@ -451,7 +500,7 @@
         "2026 最新｜海妖 Kraken 交易所註冊開戶＋KYC 認證教學 - 呢喃貓商學院Murmurc"
       ],
       "title": "2026 最新｜海妖 Kraken 交易所註冊開戶＋KYC 認證教學 - 呢喃貓商學院Murmurcats",
-      "body_sha256": "3f4e4a62d7b8d9df1cf4cc37878c65315df5afc71b4d7baf225fa83968896657"
+      "body_sha256": "3a80abb0d3066ff03ed35bd1b56940c8fd6ba187781ad8958813dc90a0488606"
     },
     {
       "id": 50,
@@ -480,7 +529,7 @@
         "iPhone 18 Pro、App"
       ],
       "title": "2026 苹果秋季发布会全汇总：iPhone Duo 首秀，iPhone 18 Pro、Apple Watch 与 AirPods 新品一次看懂",
-      "body_sha256": "cc379276233f3490618d281c75b78362ee51a2264f4add4148ab3089ff208dba"
+      "body_sha256": "bf0e62172e182a9c9ed23747c672351a4b4fb4c2ca3a2a808088128ce5d8a069"
     },
     {
       "id": 37,
@@ -516,6 +565,20 @@
       "body_sha256": "65a5b462517c8a1e2ddeb2c6a3c2f6f8152bb298fab55e72db70bea63900c7ab"
     },
     {
+      "id": 34,
+      "path": "/game/endfield/",
+      "date": "2026-09-10T12:57:00.000Z",
+      "updated": "2026-09-10T12:57:00.000Z",
+      "categories": [
+        "游戏"
+      ],
+      "tags": [
+        "Arknights Endfield"
+      ],
+      "title": "整了一个明日方舟 终末地的基质刷取小工具",
+      "body_sha256": "e292d26ee4c87283b637f8529e7cdce6b237673f2a1567aae76839ff9a1e17e1"
+    },
+    {
       "id": 27,
       "path": "/github/folio/",
       "date": "2026-09-10T12:27:00.000Z",
@@ -543,7 +606,7 @@
         "利用 AgentDock，让 ChatGPT 网页端变成一个「Codex 平替」"
       ],
       "title": "利用 AgentDock，让 ChatGPT 网页端变成一个「Codex 平替」",
-      "body_sha256": "9a18a01b0d2b6cde289b5c1f163a42fc59266687ed66b4d89f68a37f2bb7801e"
+      "body_sha256": "ce375dbc9d801e815bc9efa9a9d8d9b9dd2e3e72d4a7af139b1c8d590619d638"
     },
     {
       "id": 3,
@@ -571,7 +634,7 @@
         "ITIN 申请 Chase CSP 二卡实录：冲 10 万点，补件后 9 天获批"
       ],
       "title": "ITIN 申请 Chase CSP 二卡实录：冲 10 万点，补件后 9 天获批",
-      "body_sha256": "1f029ddede5ae16d921700e42e10e2a0ad6fdf094cd2a2b26def72f062fbb40d"
+      "body_sha256": "d7d78eed9d487afb51fd911fc79eb724c1a085de779f1efb00648b841127d222"
     },
     {
       "id": 30,
@@ -579,7 +642,7 @@
       "date": "2025-09-12T12:39:00.000Z",
       "updated": "2026-09-10T13:37:06.625Z",
       "categories": [
-        "GitHub与开源"
+        "日常"
       ],
       "tags": [
         "Docker",
@@ -666,7 +729,7 @@
         "小时候可曾有过梦想"
       ],
       "title": "小时候可曾有过梦想",
-      "body_sha256": "42547bf0829126f3c211ea4341ff1713969fca7c1b0e624c1d070c2843cb99ed"
+      "body_sha256": "c57c0d4b3e687bce9ca2f7851fccdfefed659182f38aaf32f543752141a898ba"
     }
   ]
 }

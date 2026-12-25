@@ -276,7 +276,29 @@
 
 <p>不用自己开三四个 SSH 窗口，也不用反复告诉 AI「现在我切到哪台机子了」。</p>
 <p>这也是为什么我平时会直接说「XXX 机子，执行一下 fastfetch」。</p>
-<p>还有一个我很喜欢</p>
+<p>还有一个我很喜欢的用法： 随时随地运维服务器。</p>
+<p>服务器上的 AgentDock 接好以后，你不需要随身带着 SSH 客户端，也不用先连回自己的电脑。只要你所在的地方能打开 <a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPT</a>，就可以直接在聊天里让它查日志、看进程、检查端口、改配置或者处理故障。</p>
+<p>电脑、平板、手机都行。服务器可以在世界另一头，你只需要能打开 ChatGPT。</p>
+<h2 id="我怎么用“即时”和-Pro"><a href="#我怎么用“即时”和-Pro" class="headerlink" title="我怎么用“即时”和 Pro"></a>我怎么用“即时”和 Pro</h2><p>小操作我基本都用“即时”。</p>
+<p>比如看日志、跑命令、改一两处代码、查 Git 状态、修很明确的小问题。</p>
+<p><img src="https://www.acofork.com/img/agentdock-chatgpt-codex/instant.png"></p>
+<p>这类任务没必要想很久，工具给到位以后直接干就行。</p>
+<p>复杂任务我会换 Pro。</p>
+<p>比如重构、复杂 Bug、跨前后端修改、全链路验证，或者多台机器一起处理。</p>
+<p><img src="https://www.acofork.com/img/agentdock-chatgpt-codex/pro.png"></p>
+<p>我的用法很简单：</p>
+<p>即时干小活，Pro 干难活。</p>
+<h2 id="最后"><a href="#最后" class="headerlink" title="最后"></a>最后</h2><p>以前用 ChatGPT 网页端写代码，经常是：</p>
+<p>text</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">ChatGPT 写</span><br><span class="line">我复制</span><br><span class="line">我执行</span><br><span class="line">我再把结果发回去</span><br></pre></td></tr></table></figure>
+
+<p>接上 AgentDock 后，很多时候直接变成：</p>
+<p>text</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">我描述目标</span><br><span class="line">ChatGPT 自己读项目、修改、执行、测试、Git</span><br></pre></td></tr></table></figure>
+
+<p>对我来说，这已经覆盖了大量原本要切 Codex 或本地终端才能做的事情。</p>
+<p>如果你也想试，项目在这里：</p>
+<p><a target="_blank" rel="noopener" href="https://github.com/uvwt/agentdock">https://github.com/uvwt/agentdock</a></p>
 </div>
           <nav class="post-nav">
     
