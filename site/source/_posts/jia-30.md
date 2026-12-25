@@ -2,7 +2,7 @@
 title: "使用 Docker 部署 Umami 网站访问统计系统"
 date: "2025-09-12T12:39:00.000Z"
 updated: "2026-09-10T13:37:06.625Z"
-categories: ["GitHub与开源"]
+categories: ["日常"]
 tags: ["Docker","Docker Compose","Selfhost","Umami"]
 permalink: "github/umami/"
 jia_id: "30"
