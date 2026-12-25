@@ -1,7 +1,7 @@
 const escape = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const render = text => hexo.render.renderSync({ text, engine: 'md' });
 hexo.extend.filter.register('before_post_render', function (data) {
-  data.content = data.content.replace(/^:::[ \t]+(info|note|tip|warning|danger|success)(?:[ \t]+(.*))?[ \t]*\r?\n([\s\S]*?)^:::[ \t]*$/gm,
+  data.content = data.content.replace(/^:::[ \t]+(?:note[ \t]+(?=(?:info|tip|warning|danger|success)(?:[ \t\r]|$)))?(info|note|tip|warning|danger|success)(?:[ \t]+(.*))?[ \t]*\r?\n([\s\S]*?)^:::[ \t]*$/gm,
     (_, type, title, body) => '\n\n<aside class="note ' + type + '">' + (title ? '<strong>' + escape(title) + '</strong>' : '') + render(body) + '</aside>\n\n');
   return data;
 });
